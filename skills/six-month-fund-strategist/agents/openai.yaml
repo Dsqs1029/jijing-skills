@@ -1,0 +1,4 @@
+interface:
+  display_name: "半年基金战术策略师"
+  short_description: "结合全球宏观趋势制定半年基金组合、调仓与回撤控制策略"
+  default_prompt: "Use $six-month-fund-strategist to analyze my fund portfolio and build a six-month tactical allocation with scenario forecasts and drawdown controls."
