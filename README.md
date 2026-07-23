@@ -1,21 +1,131 @@
-# My Codex Skills
+# 基金分析 Codex Skills
 
-Reusable Codex skills for personal workflows.
+一套用于基金与 ETF 组合研究的个人 Codex 技能库。
 
-## Skills
+当前技能以约六个月为一个战术周期，将全球宏观经济、货币政策、地缘局势、市场趋势、基金底层暴露和交易成本放在同一个框架中，输出可执行的组合调整与回撤控制方案。
 
-- [`six-month-fund-strategist`](skills/six-month-fund-strategist/): builds six-month tactical mutual-fund and ETF strategies using current global macroeconomics, geopolitics, market trends, scenario forecasts, portfolio attribution, and drawdown controls.
+> 目标不是承诺“收益最高”，而是在明确风险预算的前提下，提高半年周期内的预期收益与风险收益比。
 
-## Install
+## 已收录技能
 
-Copy a skill folder into your Codex skills directory, then start a new Codex task so it can be discovered:
+### `six-month-fund-strategist`
+
+[查看技能说明](skills/six-month-fund-strategist/SKILL.md)
+
+适用于：
+
+- 分析基金或 ETF 持仓截图；
+- 比较前后两次组合变化；
+- 解释当日收益由哪些基金贡献；
+- 识别宽基、行业基金和 QDII 的重复暴露；
+- 结合世界局势预测未来 1—3 个月及 3—6 个月走势；
+- 构建核心仓、进攻仓和防守仓；
+- 制定加仓、持有、停止加仓、减仓和退出条件；
+- 管理赎回费、锁定期、QDII 净值时差与组合回撤。
+
+核心分析链路：
 
 ```text
-~/.codex/skills/<skill-name>/
+全球事件
+  ↓
+增长 / 通胀 / 利率 / 流动性 / 汇率 / 企业盈利
+  ↓
+股票 / 债券 / 黄金 / 商品 / 行业主题
+  ↓
+基金底层暴露与组合收益
+  ↓
+情景预测、目标仓位、执行顺序与回撤纪律
 ```
 
-Invoke this skill with:
+## 主要能力
+
+| 模块 | 内容 |
+|---|---|
+| 全球研判 | 跟踪主要央行、经济数据、汇率、能源、贸易政策及地缘事件 |
+| 组合归因 | 计算基金权重、单日贡献、类别暴露和目标仓位差额 |
+| 情景预测 | 区分基准、乐观和风险情景，列出催化剂与失效条件 |
+| 战术配置 | 以约六个月为周期配置核心仓、进攻仓和防守仓 |
+| 主题筛选 | 综合趋势、相对动量、政策/盈利催化、估值和拥挤度 |
+| 风险管理 | 设置回撤预警、减仓、退出和重新加仓条件 |
+| 交易约束 | 检查赎回费、持有天数、份额类别、锁定期及到账延迟 |
+
+## 安装
+
+将目标技能目录复制到 Codex 的个人技能目录，然后新建一个 Codex 任务以刷新技能发现。
+
+### Windows PowerShell
+
+在仓库根目录执行：
+
+```powershell
+Copy-Item -Recurse -Force `
+  ".\skills\six-month-fund-strategist" `
+  "$env:USERPROFILE\.codex\skills\six-month-fund-strategist"
+```
+
+### macOS / Linux
+
+```bash
+mkdir -p ~/.codex/skills
+cp -R ./skills/six-month-fund-strategist ~/.codex/skills/
+```
+
+## 使用
+
+显式调用：
 
 ```text
-$six-month-fund-strategist Analyze my fund portfolio for the next six months.
+$six-month-fund-strategist 分析我的基金持仓，制定未来半年的配置和风控方案。
 ```
+
+也可以直接上传持仓截图并提出自然语言请求：
+
+```text
+分析今天的持仓变化，结合当前世界局势预测未来半年，具体告诉我该加仓、持有还是减仓。
+```
+
+推荐同时提供：
+
+- 资金是否属于应急资金；
+- 预计持有期限和半年调整日期；
+- 最大可接受回撤；
+- 后续是否持续投入；
+- 每只基金的持有天数、赎回费或锁定期。
+
+信息不完整时，技能会使用明确标注的默认假设，而不会把假设伪装成事实。
+
+## 输出内容
+
+一次完整分析通常包括：
+
+1. 当前组合诊断与数据截止时间；
+2. 全球局势向持仓的传导路径；
+3. 未来 1—3 个月和 3—6 个月情景；
+4. 各基金的加仓、持有、停止加仓、减仓或退出建议；
+5. 分批执行顺序和目标比例；
+6. 回撤触发条件及下一次复盘日期；
+7. 可能推翻当前判断的关键事件。
+
+## 目录结构
+
+```text
+skills/
+└── six-month-fund-strategist/
+    ├── SKILL.md
+    ├── agents/
+    │   └── openai.yaml
+    ├── references/
+    │   ├── market-and-portfolio-framework.md
+    │   └── response-template.md
+    └── scripts/
+        └── portfolio_math.py
+```
+
+其中 `portfolio_math.py` 只负责确定性的仓位、收益贡献和目标差额计算，不负责预测市场。
+
+## 风险提示
+
+- 所有市场判断均为概率分析，不构成收益承诺。
+- 回撤阈值属于风险管理目标，不能保证实际损失被精确限制在某一比例。
+- 基金净值确认、QDII 时差、赎回费和流动性可能造成执行偏差。
+- 使用者应根据自身财务状况、资金用途和风险承受能力独立作出决定。
