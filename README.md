@@ -103,7 +103,6 @@ cp -R ./skills/six-month-fund-strategist ~/.codex/skills/
 ```text
 $six-month-fund-strategist 分析我的基金持仓，制定未来半年的配置和风控方案。
 ```
-
 也可以直接上传持仓截图并提出自然语言请求：
 
 ```text
