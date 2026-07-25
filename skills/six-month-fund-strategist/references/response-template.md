@@ -56,6 +56,18 @@ Data cutoff: YYYY-MM-DD HH:MM timezone.
 3. Staged reinvestment schedule.
 4. Rounded final target amounts.
 
+## Execution clock
+
+| Step | Local date/time | Effective trade date | Expected confirmation/cash arrival | Action |
+|---|---|---|---|---|
+| Decisive information release | | | | |
+| Platform cutoff | | | | |
+| Buy or redemption order | | | | |
+| Confirmation | | | | |
+| Redemption cash available | | | | |
+
+State which relevant information will still be unknown at the order cutoff. For Alipay holdings, distinguish ordinary domestic funds, QDII funds, and minimum-holding-period products.
+
 ## Risk rules
 
 - Drawdown warning:

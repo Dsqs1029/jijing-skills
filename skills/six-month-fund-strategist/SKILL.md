@@ -139,11 +139,33 @@ Before any redemption recommendation, check or instruct the user to check:
 - estimated redemption fee on the sell page;
 - A/C share-class cost structure;
 - lock period;
-- QDII confirmation and settlement delay.
+- sales platform and destination account;
+- order cutoff, confirmation date, and estimated cash-arrival date;
+- QDII confirmation, overseas-holiday, FX, and settlement delay.
 
 Prefer staged reallocation over same-day all-in switching. Use new contributions to correct weights before selling when practical.
 
-### 8. Install risk controls
+### 8. Build an executable trading clock
+
+Do not treat an analysis timestamp as an immediately tradable timestamp. Before recommending a dated action:
+
+1. convert every catalyst release time into the user's local timezone;
+2. compare it with the sales platform's order cutoff;
+3. identify the effective trade date and NAV date;
+4. estimate share confirmation and redemption cash-arrival dates in business days;
+5. account for mainland, overseas-market, and fund-specific holidays;
+6. state which later data will still be unknown at the cutoff.
+
+For Alipay-distributed mainland open-end funds, use 15:00 China time as the provisional cutoff, then verify the order confirmation page. As planning assumptions only:
+
+- ordinary domestic funds often confirm on T+1 and may require roughly T+1 to T+3 business days for redemption cash;
+- QDII funds often confirm on T+2 and may require roughly T+4 to T+10 business days for redemption cash;
+- orders after 15:00, on weekends, or on holidays normally roll to the next valid trade date;
+- holding-period products cannot be redeemed before their lot-specific unlock date.
+
+Never present these assumptions as universal rules. The fund contract and Alipay order page override them. Read `references/alipay-fund-execution-clock.md` whenever the portfolio is held on Alipay or another mainland fund-sales platform.
+
+### 9. Install risk controls
 
 Define portfolio-level rules using a cash-flow-adjusted high-water mark. A default ladder is:
 
@@ -156,7 +178,7 @@ Adapt thresholds to the user’s stated tolerance. Explain that mutual-fund NAV 
 
 Require confirmation before re-risking, such as recovery inside the prior risk threshold plus two consecutive weekly closes above the relevant trend filter. Restore risk gradually.
 
-### 9. Define the review loop
+### 10. Define the review loop
 
 - Weekly: check portfolio drawdown and exceptional macro/geopolitical events.
 - Monthly: review regime, trend, relative strength, target deviations, fees, and locks; ordinarily make at most one routine adjustment.
@@ -171,8 +193,9 @@ Lead with the decision, not market narration. Include:
 3. base/upside/downside scenarios;
 4. add/hold/trim/exit table;
 5. rounded execution sequence;
-6. drawdown triggers and next review date;
-7. uncertainties and what would change the view.
+6. information-release, order-cutoff, confirmation, and cash-arrival timeline;
+7. drawdown triggers and next review date;
+8. uncertainties and what would change the view.
 
 Use `references/response-template.md` when preparing a full portfolio report.
 
@@ -184,5 +207,8 @@ Use `references/response-template.md` when preparing a full portfolio report.
 - Do not equate a large number of funds with diversification.
 - Do not provide precise current-market claims without fresh sources and nearby citations.
 - Do not hide currency, valuation, correlation, liquidity, or geopolitical risk.
+- Do not recommend a same-day trade when the decisive information arrives after the platform cutoff.
+- Do not assume sale proceeds can fund a simultaneous purchase unless a supported fund-conversion route has been verified.
+- Do not describe ordinary-fund or QDII settlement assumptions as guaranteed; verify the fund-specific order page.
 - Do not recommend leverage or borrowing to improve six-month returns unless the user explicitly requests an advanced risk analysis; even then, emphasize loss amplification.
 - When evidence is weak, reduce conviction and position size rather than inventing certainty.
