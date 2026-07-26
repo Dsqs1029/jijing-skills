@@ -35,6 +35,17 @@ Data cutoff: YYYY-MM-DD HH:MM timezone.
 - Transmission to holdings:
 - Inference:
 
+## Global institutional capital flows
+
+| Exposure | Flow direction | Persistence | Price confirmation | Portfolio implication |
+|---|---|---|---|---|
+| US equities/rates | | | | |
+| China/Hong Kong | | | | |
+| Relevant sectors | | | | |
+| Gold/commodities | | | | |
+
+Separate observable fund or cross-border flows from derivatives positioning and market narrative. State each dataset's cutoff and lag.
+
 ## Six-month scenarios
 
 | Scenario | Probability/range | Conditions | Portfolio effect | Response |
