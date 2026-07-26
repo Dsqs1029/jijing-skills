@@ -1,6 +1,6 @@
 ---
 name: six-month-fund-strategist
-description: Analyze mutual-fund and ETF portfolios for a roughly six-month tactical cycle by combining current global macroeconomics, geopolitics, rates, currencies, commodities, valuations, earnings, flows, and price trends. Use when Codex receives a fund-holdings screenshot or list, compares portfolio snapshots, explains daily gains and losses, ranks themes, forecasts the next 1-3 and 3-6 months with scenarios, proposes core/offense/defense weights, or defines rebalancing and drawdown controls for a six-month portfolio. Especially suited to mainland-China fund platforms, ETF feeder funds, QDII funds, commodity funds, and small portfolios where fees and duplicate exposure matter.
+description: Analyze mutual-fund and ETF portfolios for a roughly six-month tactical cycle by combining current global macroeconomics, geopolitics, rates, currencies, commodities, valuations, earnings, cross-border institutional capital flows, and price trends. Use when Codex receives a fund-holdings screenshot or list, compares portfolio snapshots, explains daily gains and losses, ranks themes, forecasts the next 1-3 and 3-6 months with scenarios, proposes core/offense/defense weights, or defines rebalancing and drawdown controls for a six-month portfolio. Especially suited to mainland-China fund platforms, ETF feeder funds, QDII funds, commodity funds, and small portfolios where fees and duplicate exposure matter.
 ---
 
 # Six-Month Fund Strategist
@@ -65,14 +65,16 @@ Record an explicit data cutoff. Check at minimum:
 - USD/CNY and other relevant currency trends;
 - energy, gold, and industrial commodity regimes;
 - wars, sanctions, tariffs, elections, and supply-chain disruptions;
-- valuation, breadth, momentum, volatility, and fund flows;
+- valuation, breadth, momentum, volatility, and asset-class/sector fund flows;
+- US-led global institutional allocation and withdrawal across regions, including China/Hong Kong and emerging markets;
+- dollar liquidity, Treasury yields, cross-border securities flows, ETF creations/redemptions, and futures positioning;
 - upcoming six-month catalysts such as policy meetings and earnings seasons.
 
 Do not turn headlines directly into trades. Trace the mechanism:
 
 `event -> growth/inflation/liquidity/FX/earnings -> asset exposure -> user fund`.
 
-Read `references/market-and-portfolio-framework.md` for the full signal checklist, regime mapping, and scenario method.
+Read `references/market-and-portfolio-framework.md` for the full signal checklist, regime mapping, and scenario method. Read `references/global-capital-flow-framework.md` for every full weekly or monthly review and whenever the user asks about Wall Street, foreign capital, global allocation, inflows, or withdrawals.
 
 ### 4. Explain what already happened
 
@@ -190,12 +192,13 @@ Lead with the decision, not market narration. Include:
 
 1. current diagnosis and data cutoff;
 2. world-state transmission to the holdings;
-3. base/upside/downside scenarios;
-4. add/hold/trim/exit table;
-5. rounded execution sequence;
-6. information-release, order-cutoff, confirmation, and cash-arrival timeline;
-7. drawdown triggers and next review date;
-8. uncertainties and what would change the view.
+3. global institutional capital-flow direction, persistence, and price confirmation;
+4. base/upside/downside scenarios;
+5. add/hold/trim/exit table;
+6. rounded execution sequence;
+7. information-release, order-cutoff, confirmation, and cash-arrival timeline;
+8. drawdown triggers and next review date;
+9. uncertainties and what would change the view.
 
 Use `references/response-template.md` when preparing a full portfolio report.
 
@@ -207,6 +210,9 @@ Use `references/response-template.md` when preparing a full portfolio report.
 - Do not equate a large number of funds with diversification.
 - Do not provide precise current-market claims without fresh sources and nearby citations.
 - Do not hide currency, valuation, correlation, liquidity, or geopolitical risk.
+- Do not describe “Wall Street money” as one coordinated actor. Separate observable fund flows, cross-border allocation, derivatives positioning, dealer activity, and narrative.
+- Do not treat one-day flows, options volume, or a single proprietary estimate as a six-month signal without persistence and price confirmation.
+- Do not infer destination flows solely from price changes; cite the flow dataset and its publication lag.
 - Do not recommend a same-day trade when the decisive information arrives after the platform cutoff.
 - Do not assume sale proceeds can fund a simultaneous purchase unless a supported fund-conversion route has been verified.
 - Do not describe ordinary-fund or QDII settlement assumptions as guaranteed; verify the fund-specific order page.
